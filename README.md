@@ -1,51 +1,5 @@
 # GitHub 发布说明
 
-## 项目发布步骤
-
-1. **准备项目文件**
-   ```bash
-   # 创建新目录
-   mkdir oh-my-opencode-toggle
-   cd oh-my-opencode-toggle
-   
-   # 复制必要文件
-   cp -r omo-toggle/ .
-   cp omo.bat .
-   cp config.example.json .
-   cp install.bat .
-   cp github-package.json package.json
-   cp .gitignore .
-   ```
-
-2. **初始化 Git 仓库**
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial release: OhMyOpenCode Toggle Tool v1.0.0"
-   ```
-
-3. **创建 GitHub 仓库**
-   - 访问 https://github.com/new
-   - 仓库名: `oh-my-opencode-toggle`
-   - 描述: `A command-line tool for toggling OhMyOpenCode plugin status`
-   - 选择 Public
-   - 添加 README.md
-   - 选择 MIT License
-
-4. **推送到 GitHub**
-   ```bash
-   git remote add origin https://github.com/YOUR_USERNAME/oh-my-opencode-toggle.git
-   git branch -M main
-   git push -u origin main
-   ```
-
-5. **创建 Release**
-   - 访问 GitHub 仓库的 Releases 页面
-   - 点击 "Create a new release"
-   - 标签: `v1.0.0`
-   - 标题: `OhMyOpenCode Toggle Tool v1.0.0`
-   - 发布说明见下方
-
 ## Release v1.0.0 说明
 
 ### 🎉 首次发布
