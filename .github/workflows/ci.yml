@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    
+    strategy:
+      matrix:
+        node-version: [16.x, 18.x, 20.x]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        
+    - name: Test toggle script
+      run: |
+        # Create test config
+        cp config.example.json opencode.json
+        
+        # Test status
+        node omo-toggle/omo-toggle.js status
+        
+        # Test disable
+        node omo-toggle/omo-toggle.js off
+        
+        # Test enable
+        node omo-toggle/omo-toggle.js on
+        
+        # Verify config changes
+        cat opencode.json
