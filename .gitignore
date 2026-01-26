@@ -52,9 +52,8 @@ coverage/
 # dotenv environment variables file
 .env
 
-# Local config files (keep example configs)
+# Local config files
 config.json
-!config.example.json
 
 # OpenCode specific (keep private)
 oh-my-opencode.json

@@ -24,17 +24,25 @@ jobs:
         
     - name: Test toggle script
       run: |
-        # Create test config
-        cp config.example.json opencode.json
-        
+        # Create test config directory and file
+        mkdir -p ~/.config/opencode
+        cat > ~/.config/opencode/opencode.json << 'EOF'
+        {
+          "$schema": "https://opencode.ai/config.json",
+          "plugin": [
+            "oh-my-opencode"
+          ]
+        }
+        EOF
+
         # Test status
-        node omo-toggle/omo-toggle.js status
-        
+        node src/omo-toggle.js status
+
         # Test disable
-        node omo-toggle/omo-toggle.js off
-        
+        node src/omo-toggle.js off
+
         # Test enable
-        node omo-toggle/omo-toggle.js on
-        
+        node src/omo-toggle.js on
+
         # Verify config changes
-        cat opencode.json
+        cat ~/.config/opencode/opencode.json
