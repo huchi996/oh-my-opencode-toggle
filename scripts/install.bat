@@ -30,7 +30,7 @@ if not exist "%TARGET_DIR%" (
 
 :: 复制文件
 echo 正在复制文件...
-xcopy "%INSTALL_DIR%..\src" "%TARGET_DIR%src\" /E /Y /I >nul
+xcopy "%INSTALL_DIR%..\src" "%TARGET_DIR%\src\" /E /Y /I >nul
 if errorlevel 1 (
     echo 错误: 复制 src 目录失败。
     pause
