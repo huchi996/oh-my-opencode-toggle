@@ -63,14 +63,17 @@ set "PATH=%LOCAL_BIN%;%PATH%"
 :: 添加到PATH（永久）
 echo.
 echo 正在添加全局命令到系统PATH...
-reg query "HKCU\Environment" /v PATH >nul 2>&1
-if errorlevel 1 (
-    reg add "HKCU\Environment" /v PATH /t REG_EXPAND_SZ /d "%LOCAL_BIN%" /f
-) else (
-    for /f "skip=2 tokens=2*" %%A in ('reg query "HKCU\Environment" /v PATH') do set "OLD_PATH=%%B"
+set "NEED_ADD_PATH=1"
+for /f "skip=2 tokens=2,*" %%A in ('reg query "HKCU\Environment" /v PATH 2^>nul') do (
+    set "OLD_PATH=%%B"
     echo !OLD_PATH! | find /i "%LOCAL_BIN%" >nul 2>&1
-    if errorlevel 1 (
-        reg add "HKCU\Environment" /v PATH /t REG_EXPAND_SZ /d "%LOCAL_BIN%;!OLD_PATH!" /f
+    if not errorlevel 1 set "NEED_ADD_PATH=0"
+)
+if "%NEED_ADD_PATH%"=="1" (
+    if defined OLD_PATH (
+        reg add "HKCU\Environment" /v PATH /t REG_EXPAND_SZ /d "%LOCAL_BIN%;%OLD_PATH%" /f >nul 2>&1
+    ) else (
+        reg add "HKCU\Environment" /v PATH /t REG_EXPAND_SZ /d "%LOCAL_BIN%" /f >nul 2>&1
     )
 )
 echo ✓ 已添加到用户PATH环境变量
